@@ -1,0 +1,9 @@
+# 模块说明符必须是能在 profile 的 node_modules 里解析到的名字。
+# package.json 的依赖键是 "dsh-echo-guard"（node_modules 顶层 junction），
+# 所以这里写同名 —— 写成 "@qzsecftb/dsh-echo-guard" 会解析不到，
+# 那条 insert 会被静默跳过（同目录下的 voice-guard 就踩了这个坑）。
+- insert:
+    - id: echo-guard
+      name: "dsh-echo-guard"
+      config:
+        enabled: true
